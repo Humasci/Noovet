@@ -24,7 +24,7 @@ marked.use({
       const text = this.parser.parseInline(token.tokens);
       const href = safeHref(token.href);
       if (!href) return text;
-      const external = /^https?:\/\//i.test(href) && !href.includes('pawsvit.com');
+      const external = /^https?:\/\//i.test(href) && !href.includes('noovet.com');
       return `<a href="${escapeAttr(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${text}</a>`;
     },
     image(token: Tokens.Image) {

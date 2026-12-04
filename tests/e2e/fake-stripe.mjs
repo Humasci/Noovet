@@ -2,13 +2,13 @@
 import http from 'http';
 
 const price = (id, lookup, amount, meta, interval) => ({
-  id, object: 'price', product: `pawsvit_${meta.slug}`, lookup_key: lookup, unit_amount: amount, currency: 'usd', nickname: lookup, active: true,
+  id, object: 'price', product: `noovet_${meta.slug}`, lookup_key: lookup, unit_amount: amount, currency: 'usd', nickname: lookup, active: true,
   recurring: interval ? { interval: 'day', interval_count: interval } : null, metadata: meta,
 });
 const PRICES = {
-  price_mag1: price('price_mag1', 'pawsvit_magnesium-complex_once_1b', 3500, { slug: 'magnesium-complex', mode: 'one-time', bottles: '1' }),
-  price_cre1: price('price_cre1', 'pawsvit_creatine_once_1b', 4000, { slug: 'creatine', mode: 'one-time', bottles: '1' }),
-  price_pro2: price('price_pro2', 'pawsvit_lions-mane_sub_2b_60d', 6500, { slug: 'lions-mane', mode: 'subscribe', bottles: '2', frequency_days: '60' }, 60),
+  price_mag1: price('price_mag1', 'noovet_magnesium-complex_once_1b', 3500, { slug: 'magnesium-complex', mode: 'one-time', bottles: '1' }),
+  price_cre1: price('price_cre1', 'noovet_creatine_once_1b', 4000, { slug: 'creatine', mode: 'one-time', bottles: '1' }),
+  price_pro2: price('price_pro2', 'noovet_lions-mane_sub_2b_60d', 6500, { slug: 'lions-mane', mode: 'subscribe', bottles: '2', frequency_days: '60' }, 60),
 };
 const STORE = { products: {}, coupons: [], promos: [] };
 let seq = 0;

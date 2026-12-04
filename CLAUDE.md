@@ -1,10 +1,10 @@
-# Pawsvit: project memory
+# Noovet: project memory
 
 Read this first. It is the standing context for any session working on this repo. Open items live in `docs/TODO.md`
 (the single source of truth for what's left); history lives in `docs/PROGRESS.md`.
 
 ## What this is
-- **Pawsvit** (working name, will change): a US direct-to-consumer **pet wellness** store: supplements for dogs and
+- **Noovet** (renamed from "Pawsvit" on 4 Dec 2026, the sister brand of Noovit): a US direct-to-consumer **pet wellness** store: supplements for dogs and
   cats, dosed by weight, every ingredient and amount listed. Subscribe & save, free US shipping, 90-day first-jar guarantee.
 - **Origin (4 Dec 2026):** pets were removed from Noovit (human supplement brand, separate repo `Humasci/noovit-shop`)
   and cloned into this app. This repo started as a copy of the Noovit platform: catalog, cart, checkout, Stripe,
@@ -15,7 +15,7 @@ Read this first. It is the standing context for any session working on this repo
   Noovit LLC with a DBA) before launch; policies, emails and the footer read the constant.
 - **Status:** pre-launch draft. `SITE_LIVE` off: the public sees `/coming-soon`, every response is `noindex`.
   All six products in `data/products.ts` are `hidden` drafts with placeholder formulas, doses and prices.
-- **Domain:** `pawsvit.com` is NOT verified as owned or available. Check it (and trademark) before anything public.
+- **Domain:** `noovet.com` is NOT verified as owned or available. Check it, and the trademark (the name is close to Noovit: fine as a sister brand, but confirm no clash with other "Noovet" users), before anything public.
 - **Supplier:** none chosen. Supliful (Noovit's supplier) has no pet line we know of; research needed (TODO).
 
 ## Rules (binding)
@@ -55,4 +55,4 @@ Read this first. It is the standing context for any session working on this repo
 ## Working conventions
 - Develop on the branch the session names; no PRs unless asked. Keep `docs/TODO.md` current after every batch and add
   a line to `docs/PROGRESS.md`. Never name AI models in code, docs or commit messages beyond the commit trailers.
-- Portable brand brief for other AI tools: `docs/PAWSVIT_CONTEXT.md` (keep in step with this file).
+- Portable brand brief for other AI tools: `docs/NOOVET_CONTEXT.md` (keep in step with this file).

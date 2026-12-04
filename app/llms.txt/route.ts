@@ -9,7 +9,7 @@ import { productPath } from '@/lib/urls';
 export const revalidate = 3600;
 
 export async function GET() {
-  const head = `# Pawsvit\n\n> US pet wellness brand: supplements for dogs and cats, dosed by weight, with every ingredient and amount listed. Always check with your vet before starting a supplement.\n`;
+  const head = `# Noovet\n\n> US pet wellness brand: supplements for dogs and cats, dosed by weight, with every ingredient and amount listed. Always check with your vet before starting a supplement.\n`;
   const headers = { 'Content-Type': 'text/plain; charset=utf-8' };
   if (!siteLive()) return new Response([head, 'The shop opens soon.'].join('\n') + '\n', { headers });
   const [products, posts] = await Promise.all([getStoreProducts(), getPublishedPosts().catch(() => [])]);

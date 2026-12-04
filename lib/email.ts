@@ -7,9 +7,9 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 async function send(to: string, subject: string, html: string, headers?: Record<string, string>, replyTo?: string) {
   if (to.endsWith('@deleted.invalid')) return false; // personal data deleted on request (Admin → Customers)
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM || 'Pawsvit <orders@pawsvit.com>';
+  const from = process.env.EMAIL_FROM || 'Noovet <orders@noovet.com>';
   // Every email invites a reply, so replies go to the support inbox (orders@ is send-only).
-  const reply = replyTo || process.env.EMAIL_REPLY_TO || 'hello@pawsvit.com';
+  const reply = replyTo || process.env.EMAIL_REPLY_TO || 'hello@noovet.com';
   if (!key) {
     // Bodies hold sign-in links, so they are only printed outside production.
     const text = html.replace(/<a [^>]*href="([^"]+)"[^>]*>/g, ' [$1] ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&');
@@ -29,15 +29,15 @@ async function send(to: string, subject: string, html: string, headers?: Record<
 }
 
 // Email layout (24 Nov): the real logo as an image (Funnel Display can't load in email clients), navy rule, branded footer.
-// Logo: a text wordmark until a logo image (public/brand/pawsvit-logo-email.png) exists; email clients can't load web fonts.
-const LOGO = `<a href="${SITE_URL}" style="text-decoration:none;font-size:26px;font-weight:700;letter-spacing:-0.02em;color:#1b3a34">pawsvit</a>`;
+// Logo: a text wordmark until a logo image (public/brand/noovet-logo-email.png) exists; email clients can't load web fonts.
+const LOGO = `<a href="${SITE_URL}" style="text-decoration:none;font-size:26px;font-weight:700;letter-spacing:-0.02em;color:#1b3a34">noovet</a>`;
 const layout = (body: string) => `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1f2937;line-height:1.55">
   <div style="padding:8px 0 14px;border-bottom:2px solid #1b3a34;margin-bottom:20px">${LOGO}</div>
   ${body}
   <div style="margin-top:32px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280">
-    Questions? Just reply to this email, or write to <a href="mailto:hello@pawsvit.com" style="color:#1b3a34">hello@pawsvit.com</a>.<br/>
-    Pawsvit · Supplements for dogs and cats<br/>${LEGAL_NAME}
+    Questions? Just reply to this email, or write to <a href="mailto:hello@noovet.com" style="color:#1b3a34">hello@noovet.com</a>.<br/>
+    Noovet · Supplements for dogs and cats<br/>${LEGAL_NAME}
   </div>
 </div>`;
 
@@ -104,7 +104,7 @@ export function sendShippedEmail(to: string, orderNumber: number, carrier: strin
 export function sendPortalLink(to: string, url: string) {
   return send(
     to,
-    'Manage your Pawsvit subscription',
+    'Manage your Noovet subscription',
     layout(`
       <h1 style="font-size:20px">Manage your subscription</h1>
       <p>Use the secure link below to change or cancel your subscription, update your card and address, and view invoices. The link expires shortly.</p>
@@ -117,7 +117,7 @@ export function sendPortalLink(to: string, url: string) {
 export function sendAccountLink(to: string, url: string) {
   return send(
     to,
-    'Your Pawsvit sign-in link',
+    'Your Noovet sign-in link',
     layout(`
       <h1 style="font-size:20px">Sign in to your account</h1>
       <p>Use the button below to see your orders, tracking and subscriptions. The link works for 30 minutes and signs in this browser only.</p>
@@ -133,9 +133,9 @@ export function sendPartnerWelcome(
   const btn = 'display:inline-block;background:#1b3a34;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold';
   return send(
     to,
-    'Your Pawsvit partner code and link',
+    'Your Noovet partner code and link',
     layout(`
-      <h1 style="font-size:20px">Welcome to the Pawsvit partner program, ${esc(p.name.split(' ')[0])}</h1>
+      <h1 style="font-size:20px">Welcome to the Noovet partner program, ${esc(p.name.split(' ')[0])}</h1>
       ${p.discountPct > 0 ? `<p>Your code gives your audience <b>${p.discountPct}% off</b> their first order:</p>
       <p style="font-size:24px;font-weight:800;letter-spacing:2px;color:#1b3a34">${esc(p.code)}</p>` : ''}
       <p>Your personal link (it remembers your followers for 30 days and applies your code automatically):<br/>
@@ -156,7 +156,7 @@ export interface MarketingFooter {
 
 const marketingLayout = (body: string, f: MarketingFooter) =>
   layout(`${body}
-  <p style="margin-top:32px;font-size:11px;color:#9ca3af">You're receiving this because you signed up at pawsvit.com.
+  <p style="margin-top:32px;font-size:11px;color:#9ca3af">You're receiving this because you signed up at noovet.com.
   <a href="${esc(f.unsubscribeUrl)}" style="color:#9ca3af">Unsubscribe</a>${f.address ? `<br/>${esc(f.address)}` : ''}</p>`);
 
 const unsubscribeHeaders = (f: MarketingFooter) => ({
@@ -167,12 +167,12 @@ const unsubscribeHeaders = (f: MarketingFooter) => ({
 export function sendNewsletterWelcome(to: string, code: string, f: MarketingFooter) {
   return send(
     to,
-    code ? `Welcome to Pawsvit — here's ${code}` : 'Welcome to Pawsvit',
+    code ? `Welcome to Noovet — here's ${code}` : 'Welcome to Noovet',
     marketingLayout(
-      `<h1 style="font-size:20px">Welcome to Pawsvit</h1>
+      `<h1 style="font-size:20px">Welcome to Noovet</h1>
       <p>Thanks for joining. Expect nutrition tips, early access to new formulas and member-only offers — never spam.</p>
       ${code ? `<p>As promised, here's your welcome code for your first order:</p><p style="font-size:24px;font-weight:800;letter-spacing:2px;color:#1b3a34">${esc(code)}</p><p>Enter it at checkout.</p>` : ''}
-      <p><a href="${SITE_URL}/shop" style="display:inline-block;background:#1b3a34;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold">Shop Pawsvit</a></p>`,
+      <p><a href="${SITE_URL}/shop" style="display:inline-block;background:#1b3a34;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold">Shop Noovet</a></p>`,
       f
     ),
     unsubscribeHeaders(f)
@@ -180,15 +180,15 @@ export function sendNewsletterWelcome(to: string, code: string, f: MarketingFoot
 }
 
 // "Now open" notice for the Notify me list (lib/marketing/launch.ts): the products this person asked about, with links.
-// Without items it's the general "Pawsvit is open" email for the launch list.
+// Without items it's the general "Noovet is open" email for the launch list.
 export function sendOpenNotice(to: string, items: { name: string; url: string }[], f: MarketingFooter) {
   const list = items.map((i) => `<li style="margin:6px 0"><a href="${esc(i.url)}" style="color:#1b3a34;font-weight:bold">${esc(i.name)}</a></li>`).join('');
   return send(
     to,
-    items.length === 1 ? `${items[0].name} is now available` : items.length ? 'What you asked about is now available' : 'Pawsvit is open',
+    items.length === 1 ? `${items[0].name} is now available` : items.length ? 'What you asked about is now available' : 'Noovet is open',
     marketingLayout(
       `<h1 style="font-size:20px">${items.length ? "It's here." : 'We\'re open.'}</h1>
-      ${items.length ? `<p>You asked us to tell you when ${items.length === 1 ? 'this was' : 'these were'} ready to order:</p><ul style="padding-left:18px">${list}</ul>` : '<p>Thanks for waiting. Pawsvit is now taking orders: vet-minded supplements for dogs and cats, with every dose clearly labeled.</p>'}
+      ${items.length ? `<p>You asked us to tell you when ${items.length === 1 ? 'this was' : 'these were'} ready to order:</p><ul style="padding-left:18px">${list}</ul>` : '<p>Thanks for waiting. Noovet is now taking orders: vet-minded supplements for dogs and cats, with every dose clearly labeled.</p>'}
       <p>Free US shipping on every order, subscribe and save, and a 90-day first-jar guarantee.</p>
       <p><a href="${SITE_URL}${items.length ? '/account' : '/shop'}" style="display:inline-block;background:#1b3a34;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold">${items.length ? 'See your list' : 'Visit the shop'}</a></p>`,
       f
@@ -201,7 +201,7 @@ export function sendCallReport(to: string, c: { caller: string; summary: string;
   const lines = esc(c.transcript).replace(/\n/g, '<br/>');
   return send(
     to,
-    `Phone call to Pawsvit Care from ${c.caller}`,
+    `Phone call to Noovet Care from ${c.caller}`,
     layout(
       `<h1 style="font-size:20px">New phone call</h1>
       <p><b>From:</b> ${esc(c.caller)} · <b>Length:</b> ${esc(c.minutes)} · <b>Ended:</b> ${esc(c.endedReason)}</p>
@@ -244,7 +244,7 @@ export function sendPaymentLink(to: string, name: string, url: string, items: { 
   const rows = items.map((i) => `<li>${esc(i.name)} × ${i.quantity}</li>`).join('');
   return send(
     to,
-    'Your Pawsvit order is ready to complete',
+    'Your Noovet order is ready to complete',
     layout(`
       <h1 style="font-size:20px">Hi${name ? ` ${esc(name.split(' ')[0])}` : ''}, your order is ready</h1>
       <p>We've prepared this order for you:</p>
@@ -259,9 +259,9 @@ export function sendReviewerInvite(to: string, firstName: string, products: stri
   const list = products.map((n) => `<li>${esc(n)}</li>`).join('');
   return send(
     to,
-    'Your Pawsvit products, and a favour',
+    'Your Noovet products, and a favour',
     layout(`
-      <h1 style="font-size:20px">Hi ${esc(firstName)}, thank you for trying Pawsvit.</h1>
+      <h1 style="font-size:20px">Hi ${esc(firstName)}, thank you for trying Noovet.</h1>
       <p>We've sent you, free of charge:</p>
       <ul style="padding-left:18px">${list}</ul>
       <p>Once you've used them for a couple of weeks, we'd love an honest review on our website. Good, bad or in between: we publish every rating. Your review will be marked as written from a free sample, as US law requires.</p>
@@ -279,7 +279,7 @@ export function sendReviewRequest(to: string, name: string | null, products: { n
     .join('');
   return send(
     to,
-    'How are you finding Pawsvit?',
+    'How are you finding Noovet?',
     marketingLayout(
       `<h1 style="font-size:20px">Hi${name ? ` ${esc(name.split(' ')[0])}` : ''}, how's it going?</h1>
       <p>You've had your order for a little while now. We'd love to hear what you think — your review helps other people find what works for them.</p>

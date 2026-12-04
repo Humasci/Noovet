@@ -6,8 +6,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
-  title: 'Pawsvit Reviews: What Customers Say | Pawsvit',
-  description: 'Read honest reviews of Pawsvit supplements, or share your own experience. Every review is checked before it is published.',
+  title: 'Noovet Reviews: What Customers Say | Noovet',
+  description: 'Read honest reviews of Noovet supplements, or share your own experience. Every review is checked before it is published.',
   alternates: { canonical: '/reviews' },
 };
 

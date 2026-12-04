@@ -51,7 +51,7 @@ export default async function EditPost({ params, searchParams }: { params: Promi
               ) : (
                 <>
                   <input type="hidden" name="slug" value={post!.slug} />
-                  <p className="text-sm text-[var(--color-muted)]">pawsvit.com/blog/{post!.slug}</p>
+                  <p className="text-sm text-[var(--color-muted)]">noovet.com/blog/{post!.slug}</p>
                 </>
               )}
             </label>

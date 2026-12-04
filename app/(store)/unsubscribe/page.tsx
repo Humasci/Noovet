@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { verifyToken } from '@/lib/sign';
 import { unsubscribe } from '@/lib/marketing/subscribers';
 
-export const metadata: Metadata = { title: 'Unsubscribe | Pawsvit', robots: { index: false } };
+export const metadata: Metadata = { title: 'Unsubscribe | Noovet', robots: { index: false } };
 
 async function confirm(formData: FormData) {
   'use server';
@@ -28,7 +28,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
       ) : invalid || !payload || payload.p !== 'unsub' ? (
         <>
           <h1 className="text-3xl">This link isn&apos;t valid</h1>
-          <p className="mt-3 text-[var(--color-muted)]">Use the unsubscribe link from your most recent Pawsvit email, or reply to any email and we&apos;ll remove you.</p>
+          <p className="mt-3 text-[var(--color-muted)]">Use the unsubscribe link from your most recent Noovet email, or reply to any email and we&apos;ll remove you.</p>
         </>
       ) : (
         <form action={confirm}>

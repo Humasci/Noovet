@@ -53,7 +53,7 @@ create table posts (
   excerpt text not null default '',
   body text not null default '',
   cover_image text,
-  author text not null default 'Pawsvit',
+  author text not null default 'Noovet',
   status text not null default 'draft' check (status in ('draft', 'published')),
   published_at timestamptz,
   seo_title text,

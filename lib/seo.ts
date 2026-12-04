@@ -19,34 +19,34 @@ export const productSpec = (p: Product) => PRODUCT_SPECS[p.slug] ?? (p.bundleIte
 // with structure/function wording only. Drafts: check each against the real supplier facts before launch.
 const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   'dog-hip-joint-chews': {
-    title: 'Hip & Joint Chews for Dogs: Glucosamine | Pawsvit',
+    title: 'Hip & Joint Chews for Dogs: Glucosamine | Noovet',
     description: 'Soft chews with glucosamine, chondroitin, MSM and green-lipped mussel to support mobility, dosed by your dog’s weight. Free US shipping, 90-day guarantee.',
   },
   'dog-calming-chews': {
-    title: 'Calming Chews for Dogs: L-Theanine | Pawsvit',
+    title: 'Calming Chews for Dogs: L-Theanine | Noovet',
     description: 'Soft chews with L-theanine, chamomile and thiamine to support calm during storms, travel and time alone. Free US shipping, 90-day guarantee.',
   },
   'dog-probiotic-chews': {
-    title: 'Probiotic Chews for Dogs with Pumpkin | Pawsvit',
+    title: 'Probiotic Chews for Dogs with Pumpkin | Noovet',
     description: 'A dog-specific probiotic blend with pumpkin fiber in a soft chew, to support healthy digestion and firm stools. Free US shipping, 90-day guarantee.',
   },
   'dog-skin-coat-chews': {
-    title: 'Skin & Coat Chews for Dogs: Salmon Oil | Pawsvit',
+    title: 'Skin & Coat Chews for Dogs: Salmon Oil | Noovet',
     description: 'Wild salmon oil omega-3s with biotin and vitamin E in a soft chew, to support skin comfort and a glossy coat. Free US shipping, 90-day guarantee.',
   },
   'cat-probiotic-powder': {
-    title: 'Probiotic Powder for Cats, Unflavored | Pawsvit',
+    title: 'Probiotic Powder for Cats, Unflavored | Noovet',
     description: 'An unflavored probiotic powder that sprinkles over wet or dry food, to support digestion and litter-box regularity. Free US shipping, 90-day guarantee.',
   },
   'cat-hairball-chews': {
-    title: 'Hairball & Digestive Chews for Cats | Pawsvit',
+    title: 'Hairball & Digestive Chews for Cats | Noovet',
     description: 'Salmon-flavored soft chews with psyllium, pumpkin and digestive enzymes, to support hairball elimination and digestion. Free US shipping, 90-day guarantee.',
   },
 };
 
 export function productSeo(p: Product) {
   const preset = PRODUCT_SEO[p.slug];
-  const built = p.tagline && `${p.name}: ${p.tagline} | Pawsvit`.length <= 65 ? `${p.name}: ${p.tagline} | Pawsvit` : `${p.name} | Pawsvit`;
+  const built = p.tagline && `${p.name}: ${p.tagline} | Noovet`.length <= 65 ? `${p.name}: ${p.tagline} | Noovet` : `${p.name} | Noovet`;
   // Short product descriptions get the store promise added, so search snippets aren't thin (Google shows ~155 chars).
   const tail = ' Free US shipping, 90-day first-jar guarantee.';
   const fallback = p.description.length < 110 && p.description.length + tail.length <= 160 ? p.description + tail : p.description;

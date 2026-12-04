@@ -41,7 +41,7 @@ export async function klaviyoSubscribe(email: string, source: string) {
     data: {
       type: 'profile-subscription-bulk-create-job',
       attributes: {
-        custom_source: `Pawsvit ${source}`,
+        custom_source: `Noovet ${source}`,
         profiles: { data: [{ type: 'profile', attributes: { email, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } }] },
       },
       relationships,

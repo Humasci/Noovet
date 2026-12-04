@@ -1,4 +1,4 @@
-// Pawsvit sells pet supplements; the field stays so the catalog can grow (treats, wellness checks) without a migration.
+// Noovet sells pet supplements; the field stays so the catalog can grow (treats, wellness checks) without a migration.
 export type ProductType = 'supplements';
 
 export type Species = 'dog' | 'cat';
@@ -44,7 +44,7 @@ export interface ProductData {
   color: string;
   productType: ProductType;
   dietaryTags: DietaryTag[];
-  // Which pets it is made for. Every Pawsvit product names its species: dosing and safety differ for dogs and cats.
+  // Which pets it is made for. Every Noovet product names its species: dosing and safety differ for dogs and cats.
   species: Species[];
   ageRestricted?: boolean;
   bestSeller: boolean;

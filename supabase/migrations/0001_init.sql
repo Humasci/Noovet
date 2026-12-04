@@ -1,4 +1,4 @@
--- Pawsvit store schema. Stripe is the source of truth for money; these tables track
+-- Noovet store schema. Stripe is the source of truth for money; these tables track
 -- operational state (orders, fulfilment, subscriptions mirror, reviews).
 -- All access goes through the server with the service-role key, so RLS is enabled
 -- with no policies: the public anon key can read/write nothing.

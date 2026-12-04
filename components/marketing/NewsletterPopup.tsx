@@ -14,8 +14,8 @@ import { GOALS } from '@/lib/quiz';
 // Concern first, then email (higher completion, and the list can be segmented).
 const POPUP_GOALS = GOALS;
 
-const SEEN_KEY = 'pawsvit-popup-seen';
-export const SUBSCRIBED_KEY = 'pawsvit-subscribed';
+const SEEN_KEY = 'noovet-popup-seen';
+export const SUBSCRIBED_KEY = 'noovet-subscribed';
 const QUIET_DAYS = 14;
 const DELAY_MS = 20_000;
 const SKIP = ['/cart', '/checkout', '/account', '/unsubscribe'];

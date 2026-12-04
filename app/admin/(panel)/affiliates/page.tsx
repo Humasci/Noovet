@@ -76,7 +76,7 @@ export default async function AffiliatesPage({ searchParams }: { searchParams: P
           <div className="sm:col-span-2 lg:col-span-4"><button className={btnSm}>Add partner</button></div>
         </form>
         <p className="mt-3 text-xs text-[var(--color-muted)]">
-          Each partner gets a code customers can type at checkout and a share link (pawsvit.com/r/CODE) that remembers their followers for {REF_DAYS} days and applies the code
+          Each partner gets a code customers can type at checkout and a share link (noovet.com/r/CODE) that remembers their followers for {REF_DAYS} days and applies the code
           automatically. Commission is calculated on the order after discounts and refunds, excluding tax. The customer discount applies to the first payment; set it to 0 for a
           link-only partner.
         </p>

@@ -15,7 +15,7 @@ export const SETTING_FIELDS = {
   bing_uet_id: { label: 'Microsoft Ads (Bing) UET tag ID', placeholder: '12345678', pattern: /^\d{5,12}$/, env: 'NEXT_PUBLIC_BING_UET_ID', upper: true },
   newsletter_code: { label: 'Newsletter welcome discount code', placeholder: 'WELCOME10', pattern: /^[A-Z0-9_-]{3,30}$/, env: 'NEWSLETTER_CODE', upper: true },
   show_placeholders: { label: 'Show placeholder trust content (on / off)', placeholder: 'off', pattern: /^(on|off)$/, env: 'SHOW_PLACEHOLDERS', upper: false },
-  support_email: { label: 'Customer support email (shown on the site; contact form messages go here)', placeholder: 'hello@pawsvit.com', pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, env: 'SUPPORT_EMAIL', upper: false },
+  support_email: { label: 'Customer support email (shown on the site; contact form messages go here)', placeholder: 'hello@noovet.com', pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, env: 'SUPPORT_EMAIL', upper: false },
   business_address: { label: 'Business postal address (required in marketing emails)', placeholder: 'Your LLC, 123 Main St, Austin, TX 78701', pattern: /^.{10,200}$/, env: 'BUSINESS_ADDRESS', upper: false, fallback: `${LEGAL_NAME}, 30 N Gould St Ste R, Sheridan, WY 82801, US` },
   review_request_days: { label: 'Days after shipping to ask for a review (0 = off)', placeholder: '14', pattern: /^\d{1,2}$/, env: 'REVIEW_REQUEST_DAYS', upper: false },
   auto_discount_threshold: { label: 'Automatic discount: minimum order ($)', placeholder: '100', pattern: /^\d{1,4}$/, env: 'AUTO_DISCOUNT_THRESHOLD', upper: false },
@@ -46,9 +46,9 @@ export const getSettings = unstable_cache(load, ['settings-v5'], { tags: [SETTIN
 
 export const loadSettings = load;
 
-// Where customers write to: the admin setting, else hello@pawsvit.com.
+// Where customers write to: the admin setting, else hello@noovet.com.
 export async function supportEmail() {
-  return (await getSettings()).support_email || 'hello@pawsvit.com';
+  return (await getSettings()).support_email || 'hello@noovet.com';
 }
 
 // Placeholder reviews/ratings/advisors: OFF by default (owner, 19 Nov). They show only if Settings says exactly "on".

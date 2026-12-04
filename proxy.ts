@@ -7,7 +7,7 @@ import { PREVIEW_COOKIE, isPreviewToken, siteLive } from '@/lib/launch';
 // Hidden admin entrance. When ADMIN_PATH is set, /admin answers 404 to anyone who hasn't
 // first opened /<ADMIN_PATH> on this browser (which sets a signed "gate" cookie) or isn't
 // already signed in. Unset = /admin is reachable directly (local development).
-const GATE_COOKIE = 'pawsvit_gate';
+const GATE_COOKIE = 'noovet_gate';
 const GATE_TTL = 90 * 86_400;
 const adminPath = () => process.env.ADMIN_PATH?.replace(/^\/+|\/+$/g, '') || null;
 

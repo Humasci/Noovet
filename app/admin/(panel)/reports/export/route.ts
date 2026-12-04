@@ -25,5 +25,5 @@ export async function GET(req: NextRequest) {
       );
     }
   }
-  return csvResponse(lines.join('\n'), `pawsvit-orders-${days}d-${new Date().toISOString().slice(0, 10)}.csv`);
+  return csvResponse(lines.join('\n'), `noovet-orders-${days}d-${new Date().toISOString().slice(0, 10)}.csv`);
 }

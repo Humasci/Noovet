@@ -7,7 +7,7 @@ import { siteLive } from '@/lib/launch';
 import { PUBLIC_EARLY_GUIDES } from '@/lib/public-early';
 
 export const metadata: Metadata = {
-  title: 'Supplement Guides: Benefits, Dosage, Side Effects | Pawsvit',
+  title: 'Supplement Guides: Benefits, Dosage, Side Effects | Noovet',
   description: 'Plain-English, evidence-graded guides to supplements: what they are, what the research says, how much to take, side effects and interactions.',
   alternates: { canonical: '/guides' },
 };

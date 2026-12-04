@@ -55,7 +55,7 @@ function buildCorpus(products: Product[], posts: Post[]): Passage[] {
       text: `${p.description} ${p.shortBenefit} Ingredients per serving: ${p.ingredients.map((i) => `${i.name} ${i.amount}`).join('; ')}. Directions: ${p.dosage} Other ingredients: ${p.otherIngredients} ${(p.faqs ?? []).map((f) => `${f.q} ${f.a}`).join(' ')}`,
     });
   }
-  for (const f of GENERAL_FAQS) out.push({ id: `faq-${f.q}`, title: `Pawsvit FAQ: ${f.q}`, url: '/faq', text: f.a });
+  for (const f of GENERAL_FAQS) out.push({ id: `faq-${f.q}`, title: `Noovet FAQ: ${f.q}`, url: '/faq', text: f.a });
   for (const post of posts) {
     const plain = post.body.replace(/<[^>]+>/g, ' ').replace(/[#*_>`]/g, ' ').replace(/\s+/g, ' ');
     for (let i = 0; i < plain.length; i += 1000) out.push({ id: `blog-${post.slug}-${i}`, title: `Journal: ${post.title}`, url: `/blog/${post.slug}`, text: (i ? '' : `${post.excerpt} `) + plain.slice(i, i + 1100) });

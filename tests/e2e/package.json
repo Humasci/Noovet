@@ -1,5 +1,5 @@
 {
-  "name": "pawsvit-e2e",
+  "name": "noovet-e2e",
   "private": true,
   "description": "End-to-end tests against a production build with a local database and fake Stripe (see README.md).",
   "type": "module",

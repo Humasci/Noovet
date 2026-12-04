@@ -1,6 +1,6 @@
-# Pawsvit: brand brief for other AI tools
+# Noovet: brand brief for other AI tools
 
-Pawsvit (working name, will change) is a US online store for dog and cat wellness supplements. Pre-launch draft.
+Noovet (sister brand of Noovit, for pets) is a US online store for dog and cat wellness supplements. Pre-launch draft.
 
 - Voice: warm, calm, plain short sentences, US spelling. Never salesy, never fear-based.
 - Promise: every ingredient and amount listed; doses by body weight; free US shipping; subscribe & save;

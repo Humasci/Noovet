@@ -20,7 +20,7 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
   },
   privacy: {
     title: 'Privacy Policy',
-    intro: `Last updated ${UPDATED}. This policy explains what personal information Pawsvit collects, why, who we share it with and the choices you have. It applies to pawsvit.com and our emails.`,
+    intro: `Last updated ${UPDATED}. This policy explains what personal information Noovet collects, why, who we share it with and the choices you have. It applies to noovet.com and our emails.`,
     sections: [
       { h: 'What we collect', p: [
         'Information you give us: your name, email, shipping address and order details when you buy; your email when you join our list, a waitlist or contact us; reviews you submit; your answers to the quiz (such as your pet’s type, age and size); and questions you type into the AI advisor.',
@@ -60,7 +60,7 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
   },
   terms: {
     title: 'Terms & Conditions',
-    intro: `Last updated ${UPDATED}. These terms apply to your use of pawsvit.com and any purchase from us.`,
+    intro: `Last updated ${UPDATED}. These terms apply to your use of noovet.com and any purchase from us.`,
     sections: [
       { h: 'Use of this site', p: 'Content on this site, including guides, the quiz and the AI advisor, is general information, not medical advice. Talk to your veterinarian before starting a supplement, especially if your pet is pregnant or nursing, takes medication, has a medical condition or is about to have surgery. Our products are supplements and treats for pets. They are not intended to diagnose, treat, cure, or prevent any disease.' },
       { h: 'Eligibility', p: 'You must be 18 or older to buy from us, and we ship only to US addresses.' },
@@ -76,7 +76,7 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
   },
   accessibility: {
     title: 'Accessibility',
-    intro: 'We want pawsvit.com to work for everyone.',
+    intro: 'We want noovet.com to work for everyone.',
     sections: [
       { h: 'Our approach', p: 'We design and test the site against the Web Content Accessibility Guidelines (WCAG) 2.1 level AA: keyboard navigation, screen-reader labels, text alternatives for images, sufficient color contrast and layouts that work at any screen size.' },
       { h: 'Tell us if something doesn’t work', p: 'If any part of the site is hard to use, email us with the page and the problem. We will reply and help you complete your order another way if needed.' },
@@ -86,18 +86,18 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
 
 const POLICY_DESCRIPTIONS: Record<string, string> = {
   'delivery-returns': 'Free standard shipping on all US orders, delivery times and tracking, damaged items, and our 90-day first-jar guarantee.',
-  privacy: 'What personal data Pawsvit collects, who we share it with, cookies and ads, and your privacy choices and rights.',
-  terms: 'The terms for using pawsvit.com: eligibility, how subscriptions renew and how to cancel, returns, liability and governing law.',
-  'consumer-health-data': 'How Pawsvit collects, uses and shares consumer health data, and your rights under Washington, Nevada and similar laws.',
-  accessibility: 'Our commitment to an accessible website (WCAG 2.1 AA) and how to tell us if something on pawsvit.com is hard to use.',
+  privacy: 'What personal data Noovet collects, who we share it with, cookies and ads, and your privacy choices and rights.',
+  terms: 'The terms for using noovet.com: eligibility, how subscriptions renew and how to cancel, returns, liability and governing law.',
+  'consumer-health-data': 'How Noovet collects, uses and shares consumer health data, and your rights under Washington, Nevada and similar laws.',
+  accessibility: 'Our commitment to an accessible website (WCAG 2.1 AA) and how to tell us if something on noovet.com is hard to use.',
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const policy = POLICIES[slug];
-  if (!policy) return { title: 'Page not found | Pawsvit', robots: { index: false } };
-  const description = POLICY_DESCRIPTIONS[slug] ?? `Pawsvit ${policy.title.toLowerCase()}.`;
-  return { title: `${policy.title} | Pawsvit`, description, alternates: { canonical: `/policies/${slug}` } };
+  if (!policy) return { title: 'Page not found | Noovet', robots: { index: false } };
+  const description = POLICY_DESCRIPTIONS[slug] ?? `Noovet ${policy.title.toLowerCase()}.`;
+  return { title: `${policy.title} | Noovet`, description, alternates: { canonical: `/policies/${slug}` } };
 }
 
 export function generateStaticParams() {
@@ -124,7 +124,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
       <section className="mt-8">
         <h2 className="text-xl">Who we are</h2>
         <p className="mt-2 text-[var(--color-muted)]">
-          pawsvit.com is operated by {LEGAL_NAME}, a Wyoming limited liability company
+          noovet.com is operated by {LEGAL_NAME}, a Wyoming limited liability company
           {settings.business_address ? `, ${settings.business_address.replace(/^[^,]*LLC,?\s*/i, '')}` : ''}. Contact us at{' '}
           <a href={`mailto:${email}`} className="underline">{email}</a>.
         </p>

@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
 
   // Reviewer programme: a personal invite link (free product). Name and email come from the invite, not the form.
   const invite = body.token ? readReviewInvite(String(body.token)) : null;
-  if (body.token && !invite) return NextResponse.json({ error: 'This review link has expired. Please email hello@pawsvit.com.' }, { status: 400 });
+  if (body.token && !invite) return NextResponse.json({ error: 'This review link has expired. Please email hello@noovet.com.' }, { status: 400 });
   const slug = clean(body.slug, 100);
   const name = invite ? (clean(body.name, 80) || invite.n) : clean(body.name, 80);
   const email = invite ? invite.e : clean(body.email, 200).toLowerCase();

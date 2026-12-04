@@ -1,7 +1,7 @@
 import { verifyToken } from '@/lib/sign';
 import { Role } from './permissions';
 
-export const ADMIN_COOKIE = 'pawsvit_admin';
+export const ADMIN_COOKIE = 'noovet_admin';
 
 export interface SessionPayload {
   sid: string; // staff id, or 'bootstrap' for the one-off ADMIN_PASSWORD login before any staff exist

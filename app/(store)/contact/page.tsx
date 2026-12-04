@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
-  title: 'Contact Us: Customer Support | Pawsvit',
+  title: 'Contact Us: Customer Support | Noovet',
   description: 'Questions about an order, a subscription or our supplements? Send us a message and we reply within one business day.',
   alternates: { canonical: '/contact' },
 };
@@ -16,7 +16,7 @@ export default async function ContactPage() {
   const [email, settings] = await Promise.all([supportEmail(), getSettings()]);
   return (
     <>
-      <JsonLd data={pageLd({ path: '/contact', name: 'Contact Pawsvit', type: 'ContactPage', crumbs: [['Contact', '/contact']] })} />
+      <JsonLd data={pageLd({ path: '/contact', name: 'Contact Noovet', type: 'ContactPage', crumbs: [['Contact', '/contact']] })} />
       <section className="bg-[var(--color-soft)] py-16">
         <div className="container px-6">
           <h1 className="text-4xl md:text-5xl">Get in touch</h1>

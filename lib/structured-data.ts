@@ -10,7 +10,7 @@ export const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': ORG_ID,
-  name: 'Pawsvit',
+  name: 'Noovet',
   legalName: LEGAL_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/icon.svg`,
@@ -21,7 +21,7 @@ export const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
-  name: 'Pawsvit',
+  name: 'Noovet',
   url: SITE_URL,
   publisher: { '@id': ORG_ID },
 };

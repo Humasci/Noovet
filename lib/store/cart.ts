@@ -70,7 +70,7 @@ export const useCart = create<CartStore>()(
       clearCart: () => set({ items: [] }),
     }),
     {
-      name: 'pawsvit-cart-v4',
+      name: 'noovet-cart-v4',
       partialize: (state) => ({ items: state.items }),
     }
   )

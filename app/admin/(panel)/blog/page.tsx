@@ -33,7 +33,7 @@ export default async function BlogAdmin({ searchParams }: { searchParams: Promis
       </PageTitle>
       <Flash msg={msg} />
       <p className="mb-4 text-sm text-[var(--color-muted)]">
-        Articles appear at pawsvit.com/blog, in the sitemap and in Google with article details. Write in plain text with simple formatting (markdown). Keep health claims to the
+        Articles appear at noovet.com/blog, in the sitemap and in Google with article details. Write in plain text with simple formatting (markdown). Keep health claims to the
         same “supports…” wording as product pages.
       </p>
       <ListSearch base="/admin/blog" params={params} placeholder="Title, slug or author" fields={['status']} count={`${posts.length} posts`}>

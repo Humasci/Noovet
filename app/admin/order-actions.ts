@@ -165,7 +165,7 @@ export async function createManualOrder(f: FormData) {
       const ids = new Map(prices.map((p) => [p.lookup_key, p.id]));
       const missing = keys.find((k) => !ids.has(k));
       if (missing) back(path, `No Stripe price for ${missing} — sync products to Stripe first.`);
-      const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://pawsvit.com';
+      const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://noovet.com';
       const session = await s.checkout.sessions.create({
         mode: 'payment',
         customer_email: email,

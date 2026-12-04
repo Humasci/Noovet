@@ -3,11 +3,11 @@ import { packOptions } from '@/data/products';
 
 export const FREQUENCIES: Frequency[] = [30, 60, 90];
 
-export const stripeProductId = (slug: string) => `pawsvit_${slug}`;
+export const stripeProductId = (slug: string) => `noovet_${slug}`;
 
 // Checkout resolves prices by lookup key, so Stripe price IDs never need to live in code.
 export const priceLookupKey = (slug: string, mode: PurchaseMode, bottles: number, frequency?: Frequency) =>
-  mode === 'subscribe' ? `pawsvit_${slug}_sub_${bottles}b_${frequency}d` : `pawsvit_${slug}_once_${bottles}b`;
+  mode === 'subscribe' ? `noovet_${slug}_sub_${bottles}b_${frequency}d` : `noovet_${slug}_once_${bottles}b`;
 
 export interface PlannedPrice {
   lookupKey: string;

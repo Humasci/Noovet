@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(lines.join('\n'), {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="pawsvit-customers-${p.get('segment') ?? 'all'}-${new Date().toISOString().slice(0, 10)}.csv"`,
+      'Content-Disposition': `attachment; filename="noovet-customers-${p.get('segment') ?? 'all'}-${new Date().toISOString().slice(0, 10)}.csv"`,
       'Cache-Control': 'no-store',
     },
   });

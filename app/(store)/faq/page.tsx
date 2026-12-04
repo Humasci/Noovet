@@ -6,8 +6,8 @@ import { pageLd, faqLd } from '@/lib/structured-data';
 import { GENERAL_FAQS } from '@/data/content';
 
 export const metadata: Metadata = {
-  title: 'FAQ: Shipping, Subscriptions & Products | Pawsvit',
-  description: 'Answers about Pawsvit supplements, subscriptions, shipping, returns and our 90-day first-jar guarantee.',
+  title: 'FAQ: Shipping, Subscriptions & Products | Noovet',
+  description: 'Answers about Noovet supplements, subscriptions, shipping, returns and our 90-day first-jar guarantee.',
   alternates: { canonical: '/faq' },
 };
 

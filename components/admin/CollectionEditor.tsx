@@ -73,7 +73,7 @@ export function CollectionEditor({ initial, isNew, image, products }: { initial:
                 }}
                 className={`${inputCls} w-full disabled:bg-[var(--color-soft)]`}
               />
-              <span className="mt-1 block text-xs text-[var(--color-muted)]">pawsvit.com/collections/{c.slug || '…'}</span>
+              <span className="mt-1 block text-xs text-[var(--color-muted)]">noovet.com/collections/{c.slug || '…'}</span>
             </label>
           </div>
           <label className="mt-4 block">
@@ -114,7 +114,7 @@ export function CollectionEditor({ initial, isNew, image, products }: { initial:
 
         <Card>
           <h2 className="mb-3 text-lg">Search engine listing</h2>
-          <input value={c.seoTitle} onChange={(e) => set('seoTitle', e.target.value)} placeholder={`${c.title || 'Collection'} — Pawsvit`} className={`${inputCls} mb-2 w-full`} />
+          <input value={c.seoTitle} onChange={(e) => set('seoTitle', e.target.value)} placeholder={`${c.title || 'Collection'} — Noovet`} className={`${inputCls} mb-2 w-full`} />
           <textarea rows={2} value={c.seoDescription} onChange={(e) => set('seoDescription', e.target.value)} placeholder={c.description} className={`${inputCls} w-full`} />
         </Card>
       </div>

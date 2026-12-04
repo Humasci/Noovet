@@ -6,7 +6,7 @@ import { pageLd } from '@/lib/structured-data';
 import { productPath } from '@/lib/urls';
 
 export const metadata: Metadata = {
-  title: 'Shop Supplements for Dogs and Cats | Pawsvit',
+  title: 'Shop Supplements for Dogs and Cats | Noovet',
   description: 'Hip and joint, calming, probiotic, and skin and coat supplements for dogs and cats, dosed by weight. Free US shipping and a 90-day guarantee.',
   alternates: { canonical: '/shop' },
 };

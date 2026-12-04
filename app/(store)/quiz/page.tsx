@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
-  title: 'Supplement Quiz: Find What Fits Your Goals | Pawsvit',
+  title: 'Supplement Quiz: Find What Fits Your Goals | Noovet',
   description: 'Answer a few quick questions about your goals and routine and get three supplement suggestions that fit you.',
   alternates: { canonical: '/quiz' },
 };

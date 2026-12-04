@@ -10,7 +10,7 @@ import { CustomerReviewsOptIn } from '@/components/analytics/CustomerReviewsOptI
 import { getSettings } from '@/lib/settings';
 import { accountEmail } from '@/lib/account/session';
 
-export const metadata: Metadata = { title: 'Order confirmed | Pawsvit', robots: { index: false } };
+export const metadata: Metadata = { title: 'Order confirmed | Noovet', robots: { index: false } };
 
 async function loadSession(id: string | undefined) {
   if (!id || !stripeConfigured()) return null;

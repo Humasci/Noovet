@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
         }
         else {
           console.error('Advisor error', err);
-          controller.enqueue(encoder.encode(any ? '\n\n(This answer was cut short. Please ask again in a moment.)' : 'Sorry, something went wrong. Please try again, or email hello@pawsvit.com.'));
+          controller.enqueue(encoder.encode(any ? '\n\n(This answer was cut short. Please ask again in a moment.)' : 'Sorry, something went wrong. Please try again, or email hello@noovet.com.'));
         }
       } finally {
         if (citations.size || suggestions)

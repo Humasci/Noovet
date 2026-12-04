@@ -3,7 +3,7 @@ import { readReviewInvite } from '@/lib/reviews-invite';
 import { getStoreProducts } from '@/lib/catalog/server';
 import { InviteReviewForm } from '@/components/reviews/InviteReviewForm';
 
-export const metadata: Metadata = { title: 'Write your review | Pawsvit', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Write your review | Noovet', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 // Reviewer programme (26 Nov): the personal link from the invite email. One form per product we sent free.
@@ -14,7 +14,7 @@ export default async function ReviewInvitePage({ searchParams }: { searchParams:
     return (
       <div className="container max-w-xl px-6 py-24 text-center">
         <h1 className="text-3xl">This review link has expired</h1>
-        <p className="mt-3 text-[var(--color-muted)]">Email <a href="mailto:hello@pawsvit.com" className="font-semibold underline">hello@pawsvit.com</a> and we&apos;ll send a new one.</p>
+        <p className="mt-3 text-[var(--color-muted)]">Email <a href="mailto:hello@noovet.com" className="font-semibold underline">hello@noovet.com</a> and we&apos;ll send a new one.</p>
       </div>
     );
   }
@@ -22,7 +22,7 @@ export default async function ReviewInvitePage({ searchParams }: { searchParams:
   return (
     <div className="container max-w-2xl px-6 py-16">
       <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-muted)]">Your review</p>
-      <h1 className="mt-2 text-4xl">Thanks for trying Pawsvit{invite.n ? `, ${invite.n}` : ''}</h1>
+      <h1 className="mt-2 text-4xl">Thanks for trying Noovet{invite.n ? `, ${invite.n}` : ''}</h1>
       <p className="mt-3 text-[var(--color-muted)]">
         Tell other people how it went, honestly. We publish every rating, good or bad. Your review will be marked as written from a free sample, as US law requires.
       </p>

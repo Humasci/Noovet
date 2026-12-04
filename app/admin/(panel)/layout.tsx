@@ -10,7 +10,7 @@ import { can, Permission } from '@/lib/admin/permissions';
 import { dbConfigured, stripeConfigured } from '@/lib/config';
 import { Logo } from '@/components/layout/Logo';
 
-export const metadata: Metadata = { title: 'Admin — Pawsvit', robots: { index: false } };
+export const metadata: Metadata = { title: 'Admin — Noovet', robots: { index: false } };
 
 const NAV: { group: string; items: { href: string; label: string; icon: typeof Home; perm: Permission }[] }[] = [
   {

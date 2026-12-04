@@ -6,7 +6,7 @@ import { db } from '@/lib/db/server';
 import { signToken } from '@/lib/sign';
 import { sendPortalLink } from '@/lib/email';
 
-const GENERIC = { message: "If there's a Pawsvit account for that email, we've sent you a link to manage it." };
+const GENERIC = { message: "If there's a Noovet account for that email, we've sent you a link to manage it." };
 
 export async function POST(req: NextRequest) {
   if (!stripeConfigured()) return NextResponse.json({ error: 'Account management is not set up yet.' }, { status: 503 });

@@ -4,7 +4,7 @@ import { productPath } from '@/lib/urls';
 // The company behind the store (Wyoming LLC): footer, policies, label, emails, structured data.
 export const LEGAL_NAME = 'Noovit LLC';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://pawsvit.com').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://noovet.com').replace(/\/$/, '');
 
 export const productUrl = (p: Product) => `${SITE_URL}${productPath(p.slug)}`;
 

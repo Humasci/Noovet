@@ -9,7 +9,7 @@ import { productUrl } from '@/lib/site';
 // "Now open" emails (26 Nov). One press in Admin on launch day (and again whenever a product goes live):
 //  1. everyone with an open Notify me request for a product that can now be bought gets ONE email listing those
 //     products; the requests are marked notified (never emailed twice);
-//  2. launch-list sign-ups who never picked a product get the general "Pawsvit is open" email once; their source then
+//  2. launch-list sign-ups who never picked a product get the general "Noovet is open" email once; their source then
 //     becomes "newsletter", so they aren't emailed again.
 // Unsubscribed addresses are skipped. Sends in batches (Resend limits).
 const BATCH = 80;

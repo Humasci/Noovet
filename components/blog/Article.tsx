@@ -8,7 +8,7 @@ export const postDate = (iso: string | null) =>
 export function Article({ post }: { post: Post }) {
   return (
     <article className="container max-w-3xl px-6 py-12">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">Pawsvit Journal</p>
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">Noovet Journal</p>
       <h1 className="mt-3 text-balance text-4xl md:text-5xl">{post.title}</h1>
       <p className="mt-4 text-sm text-[var(--color-muted)]">
         {post.author} · {postDate(post.publishedAt)}
@@ -29,7 +29,7 @@ export function Article({ post }: { post: Post }) {
         ) : null;
       })()}
       {/* Markdown is rendered with raw HTML and unsafe URLs stripped (lib/markdown.ts). */}
-      <div className="prose-pawsvit mt-10" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
+      <div className="prose-noovet mt-10" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
       <p className="mt-12 border-t border-[var(--color-line)] pt-6 text-xs text-[var(--color-muted)]">
         This article is for general information only and isn&apos;t medical advice. Talk to your healthcare provider before starting a supplement.
       </p>

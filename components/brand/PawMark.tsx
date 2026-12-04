@@ -1,4 +1,4 @@
-// The Pawsvit mark: a paw (four toes and a pad). Drawn in SVG so it keeps its shape in every font and size.
+// The Noovet mark: a paw (four toes and a pad). Drawn in SVG so it keeps its shape in every font and size.
 // `pulse` lights the toes in turn (loader); static for reduced-motion users (CSS in globals.css).
 const TOES = [
   { cx: 17, cy: 44, rx: 9, ry: 12, rot: -22 },

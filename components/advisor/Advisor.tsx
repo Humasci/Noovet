@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { X, ArrowUp } from 'lucide-react';
 import { CrossIcon } from '@/components/layout/Logo';
 
-// "Ask Pawsvit AI" chat panel: the AI wellness advisor (app/api/advisor), opened from the header buttons. History stays in
+// "Ask Noovet AI" chat panel: the AI wellness advisor (app/api/advisor), opened from the header buttons. History stays in
 // this tab only.
 type Msg = { role: 'user' | 'assistant'; content: string };
 const STARTERS = ['Which supplement is right for my senior dog?', 'Is a probiotic safe for my cat?', 'How do I dose by weight?', 'When should I talk to my vet?'];
@@ -65,10 +65,10 @@ export function Advisor() {
   useEffect(() => { if (open) inputRef.current?.focus(); }, [open]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    const onOpen = () => setOpen(true); // the header's "Ask Pawsvit AI" / "Ask AI" buttons and the menu item
+    const onOpen = () => setOpen(true); // the header's "Ask Noovet AI" / "Ask AI" buttons and the menu item
     window.addEventListener('keydown', onKey);
-    window.addEventListener('pawsvit:advisor', onOpen);
-    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('pawsvit:advisor', onOpen); };
+    window.addEventListener('noovet:advisor', onOpen);
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('noovet:advisor', onOpen); };
   }, []);
 
   async function send(text: string) {
@@ -108,12 +108,12 @@ export function Advisor() {
       {open && (
         <section
           role="dialog"
-          aria-label="Pawsvit wellness advisor"
+          aria-label="Noovet wellness advisor"
           className="fixed inset-x-2 bottom-2 z-[60] flex max-h-[80vh] flex-col overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px]"
         >
           <header className="flex items-center justify-between bg-[var(--color-navy)] px-5 py-3.5 text-white">
             <div className="flex items-center gap-2 text-sm font-semibold tracking-wide">
-              <CrossIcon className="h-3.5 w-3.5" /> Pawsvit AI Wellness Advisor
+              <CrossIcon className="h-3.5 w-3.5" /> Noovet AI Wellness Advisor
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close advisor" className="rounded p-1 hover:bg-white/10">
               <X className="h-5 w-5" />
@@ -122,7 +122,7 @@ export function Advisor() {
           <div className="flex-1 overflow-y-auto px-5 py-4 text-[15px] leading-relaxed text-[var(--color-ink)]" aria-live="polite">
             {msgs.length === 0 && (
               <div>
-                <p className="text-lg font-semibold text-[var(--color-navy)]">Hi, I&apos;m your Pawsvit advisor.</p>
+                <p className="text-lg font-semibold text-[var(--color-navy)]">Hi, I&apos;m your Noovet advisor.</p>
                 <p className="mt-2 text-[var(--color-muted)]">Ask me about your dog or cat, our ingredients, dosing by weight, or which formula might suit your pet.</p>
                 <div className="mt-4 flex flex-col items-start gap-2">
                   {STARTERS.map((s) => (

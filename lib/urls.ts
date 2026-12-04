@@ -1,5 +1,5 @@
 // Public URL slugs. Products keep their internal slug as their ID (database, Stripe, orders, feeds); the web path comes
-// from productPath(). Pawsvit's slugs are already descriptive (dog-hip-joint-chews), so this starts empty: add an entry
+// from productPath(). Noovet's slugs are already descriptive (dog-hip-joint-chews), so this starts empty: add an entry
 // only to give a product a different public address, and add the old one to URL_REDIRECTS.
 export const PRODUCT_URL: Record<string, string> = {};
 const FROM_URL = Object.fromEntries(Object.entries(PRODUCT_URL).map(([k, v]) => [v, k]));

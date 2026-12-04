@@ -69,7 +69,7 @@ export function SocialLinks({ className = '' }: { className?: string }) {
   return (
     <div className={`flex gap-2 ${className}`}>
       {SOCIALS.map(({ name, url, Icon }) => (
-        <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Pawsvit on ${name}`} className="p-2 first:-ml-2">
+        <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Noovet on ${name}`} className="p-2 first:-ml-2">
           <Icon className="h-5 w-5" />
         </a>
       ))}
@@ -82,7 +82,7 @@ export function Footer() {
     <footer className="bg-[var(--color-navy)] text-white">
       <div className="container grid gap-10 px-6 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
         <div>
-          <Link href="/" aria-label="Pawsvit home" className="mb-4 inline-block text-[2rem] leading-none text-white">
+          <Link href="/" aria-label="Noovet home" className="mb-4 inline-block text-[2rem] leading-none text-white">
             <Logo />
           </Link>
           <p className="max-w-xs text-sm text-white/70">Supplements for dogs and cats, dosed by weight. Free US shipping and a 90-day first-jar guarantee.</p>
@@ -107,7 +107,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container flex flex-col items-center justify-between gap-4 px-6 py-6 text-xs text-white/60 md:flex-row">
           <div className="flex flex-col items-center gap-3 md:flex-row md:gap-5">
-            <Link href="/" aria-label="Pawsvit home" className="text-[1.6rem] leading-none text-white">
+            <Link href="/" aria-label="Noovet home" className="text-[1.6rem] leading-none text-white">
               <Logo />
             </Link>
             <p>

@@ -5,8 +5,8 @@ import { dbConfigured } from '@/lib/config';
 import { AccountNav, AccountBottomNav } from '@/components/account/AccountNav';
 
 export const metadata: Metadata = {
-  title: 'Your Account | Pawsvit',
-  description: 'See your Pawsvit orders, tracking and subscriptions. We email you a secure sign-in link, no password needed.',
+  title: 'Your Account | Noovet',
+  description: 'See your Noovet orders, tracking and subscriptions. We email you a secure sign-in link, no password needed.',
   robots: { index: false, follow: true },
 };
 

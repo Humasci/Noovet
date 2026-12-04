@@ -137,7 +137,7 @@ export function Quiz({ products, code }: { products: Product[]; code: string }) 
   if (step === 'intro') {
     return (
       <div className="mx-auto max-w-2xl py-10 text-center">
-        <div className="mb-6 flex justify-center"><PawLoader size={44} label="pawsvit" /></div>
+        <div className="mb-6 flex justify-center"><PawLoader size={44} label="noovet" /></div>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">2-minute pet quiz</p>
         <h1 className="mt-3 text-balance text-4xl md:text-5xl">Find the right support for your pet</h1>
         <p className="mx-auto mt-4 max-w-lg text-lg text-[var(--color-muted)]">
@@ -374,7 +374,7 @@ export function Quiz({ products, code }: { products: Product[]; code: string }) 
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email address" autoComplete="email" className="rounded border border-[var(--color-line)] bg-white px-5 py-3" />
             <label className="flex items-start gap-2 text-xs text-[var(--color-muted)]">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
-              {code ? <>Email me my 10%-off welcome code ({code}), tips and offers from Pawsvit. Unsubscribe anytime.</> : <>Email me tips and offers from Pawsvit. Unsubscribe anytime.</>}
+              {code ? <>Email me my 10%-off welcome code ({code}), tips and offers from Noovet. Unsubscribe anytime.</> : <>Email me tips and offers from Noovet. Unsubscribe anytime.</>}
             </label>
             <button disabled={!consent} className="btn btn-primary mt-2 disabled:opacity-40">See my plan</button>
           </form>

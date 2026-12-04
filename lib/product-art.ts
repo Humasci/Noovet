@@ -1,6 +1,6 @@
 import { Product } from '@/types';
 
-// Product artwork drawn from product data (no photos needed): a Pawsvit jar with the name, the species and the dose on the
+// Product artwork drawn from product data (no photos needed): a Noovet jar with the name, the species and the dose on the
 // front, plus a "what's inside" card. It is a stand-in until real product photos are uploaded in Admin → Products (an
 // uploaded photo always wins on the product page). Used on the site, in feeds and in link previews.
 // Pure string code (no Node APIs) so it can also draw the live preview in the admin editor; PNG rendering is in
@@ -94,7 +94,7 @@ function jar(p: Product, id: string) {
   ${nameSvg}
   ${doseSvg}
   <rect x="0" y="450" width="400" height="86" fill="#fff"/>
-  <text x="24" y="486" font-family="Funnel Display" font-weight="600" font-size="26" fill="${dark}">pawsvit</text>
+  <text x="24" y="486" font-family="Funnel Display" font-weight="600" font-size="26" fill="${dark}">noovet</text>
   <text x="24" y="514" font-family="Inter" font-weight="600" font-size="15" fill="#1b3a34">${esc(speciesLine(p))} · Dietary supplement</text>
   <text x="376" y="486" text-anchor="end" font-family="Manrope" font-weight="700" font-size="22" fill="#1b3a34">${esc(netQuantity(p))}</text>
   <rect x="0" y="86" width="400" height="530" rx="46" fill="none" stroke="#000" stroke-opacity=".06"/>`;

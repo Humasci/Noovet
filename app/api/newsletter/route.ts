@@ -28,6 +28,6 @@ export async function POST(req: NextRequest) {
     // The launch waitlist gets nothing until the shop opens; everyone else gets the welcome email with the first-order code.
     await (launch ? null : welcome(email))?.catch((err) => console.error('Welcome email failed', err));
   }
-  if (launch) return NextResponse.json({ ok: true, message: "You're on the list. We'll email you the day Pawsvit opens." });
+  if (launch) return NextResponse.json({ ok: true, message: "You're on the list. We'll email you the day Noovet opens." });
   return NextResponse.json({ ok: true, message: "You're in! Check your inbox for your welcome code." });
 }

@@ -15,8 +15,8 @@ export interface PixelIds {
   bing?: string;
 }
 
-const CHANGE_EVENT = 'pawsvit-consent-change';
-export const OPEN_PREFERENCES_EVENT = 'pawsvit-open-cookie-preferences';
+const CHANGE_EVENT = 'noovet-consent-change';
+export const OPEN_PREFERENCES_EVENT = 'noovet-open-cookie-preferences';
 
 const subscribe = (cb: () => void) => {
   window.addEventListener(CHANGE_EVENT, cb);

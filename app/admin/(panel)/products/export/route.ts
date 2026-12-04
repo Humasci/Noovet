@@ -18,5 +18,5 @@ export async function GET() {
       ])
     );
   }
-  return csvResponse(lines.join('\n'), `pawsvit-products-${new Date().toISOString().slice(0, 10)}.csv`);
+  return csvResponse(lines.join('\n'), `noovet-products-${new Date().toISOString().slice(0, 10)}.csv`);
 }

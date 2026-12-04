@@ -8,8 +8,8 @@ import { pageLd } from '@/lib/structured-data';
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await getPublishedPosts();
   return {
-    title: 'Journal: Pet Wellness, Explained | Pawsvit',
-    description: 'Practical guides on dog and cat supplements, joints, gut health, calm, nutrition and everyday pet wellness from the Pawsvit team.',
+    title: 'Journal: Pet Wellness, Explained | Noovet',
+    description: 'Practical guides on dog and cat supplements, joints, gut health, calm, nutrition and everyday pet wellness from the Noovet team.',
     alternates: { canonical: '/blog' },
     // An empty journal is thin content: keep it out of search until the first article is published.
     ...(posts.length ? {} : { robots: { index: false } }),
@@ -20,10 +20,10 @@ export default async function BlogIndex() {
   const posts = await getPublishedPosts();
   return (
     <>
-      <JsonLd data={pageLd({ path: '/blog', name: 'Pawsvit Journal', crumbs: [['Journal', '/blog']], items: posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })) })} />
+      <JsonLd data={pageLd({ path: '/blog', name: 'Noovet Journal', crumbs: [['Journal', '/blog']], items: posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })) })} />
       <section className="bg-[var(--color-soft)] py-16 text-center">
         <div className="container px-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">Pawsvit Journal</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">Noovet Journal</p>
           <h1 className="mt-3 text-4xl md:text-5xl">Guides for happier, healthier pets</h1>
           <p className="mt-3 text-[var(--color-muted)]">Practical reads on dog and cat supplements, gut health, joints, calm and more.</p>
         </div>

@@ -6,11 +6,11 @@ import { SITE_URL } from '@/lib/site';
 
 // Affiliates & influencers. Each partner has one code that works two ways:
 //  - typed at checkout (a Stripe promotion code giving their customer discount), and
-//  - as a share link pawsvit.com/r/CODE, which remembers the partner for REF_DAYS and pre-applies the code.
+//  - as a share link noovet.com/r/CODE, which remembers the partner for REF_DAYS and pre-applies the code.
 // Commissions are created when the order is ingested, adjusted on refunds, approved after a hold period
 // and marked paid when a payout is recorded. Payouts themselves happen outside the system (PayPal, bank).
 
-export const REF_COOKIE = 'pawsvit_ref';
+export const REF_COOKIE = 'noovet_ref';
 export const REF_DAYS = 30;
 export const CODE_PATTERN = /^[A-Z0-9_-]{3,30}$/;
 

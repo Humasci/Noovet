@@ -3,7 +3,7 @@ import 'server-only';
 // "Continue with Google" for the customer account (26 Nov). Plain OAuth 2 code flow, no library: we ask Google only
 // for the email address, then start the same session an emailed link would. On when both env values are set.
 export const googleConfigured = () => Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
-export const GOOGLE_STATE_COOKIE = 'pawsvit_g_state';
+export const GOOGLE_STATE_COOKIE = 'noovet_g_state';
 export const googleRedirectUri = (origin: string) => `${origin}/api/account/google/callback`;
 
 export function googleAuthUrl(origin: string, state: string) {

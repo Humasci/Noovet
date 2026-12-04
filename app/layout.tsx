@@ -7,11 +7,11 @@ import { getSettings } from '@/lib/settings';
 
 const base: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Pawsvit — Supplements for Dogs and Cats',
+  title: 'Noovet — Supplements for Dogs and Cats',
   description:
-    'Pawsvit makes supplements and chews for dogs and cats, dosed by weight: hip and joint, calming, probiotic, skin and coat, and hairball support. Free US shipping.',
+    'Noovet makes supplements and chews for dogs and cats, dosed by weight: hip and joint, calming, probiotic, skin and coat, and hairball support. Free US shipping.',
   keywords: ['dog supplements', 'cat supplements', 'dog joint chews', 'dog hip and joint supplement', 'dog probiotic', 'cat probiotic', 'dog calming chews', 'dog skin and coat chews', 'cat hairball chews'],
-  openGraph: { siteName: 'Pawsvit', type: 'website', locale: 'en_US' },
+  openGraph: { siteName: 'Noovet', type: 'website', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },
 };
 

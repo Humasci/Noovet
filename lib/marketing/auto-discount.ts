@@ -16,7 +16,7 @@ export function autoDiscountFrom(settings: Settings): AutoDiscount | null {
 
 // One reusable coupon per percentage, created on first use.
 export async function autoDiscountCoupon(percent: number) {
-  const id = `pawsvit-auto-${percent}`;
+  const id = `noovet-auto-${percent}`;
   try {
     await stripe().coupons.retrieve(id);
   } catch (err) {

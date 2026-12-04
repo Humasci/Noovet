@@ -34,15 +34,15 @@ export interface FeedItem {
 export const buyable = (items: FeedItem[]) => items.filter((i) => i.inStock);
 
 // Shopping titles: brand + product + the spec people search for + count, e.g.
-// "Pawsvit Hip & Joint Chews for Dogs – Glucosamine 500mg – 90 Soft Chews". No promo words (Google disapproves them).
+// "Noovet Hip & Joint Chews for Dogs – Glucosamine 500mg – 90 Soft Chews". No promo words (Google disapproves them).
 // Specs live in lib/seo.ts (PRODUCT_SPECS), shared with image alt text and structured data.
 export function feedTitle(p: Product) {
   if (p.bundleItems?.length) {
     const spec = productSpec(p);
-    return `Pawsvit ${p.name} – ${spec ? `${spec} ` : ''}${p.bundleItems.length}-Product Supplement Bundle`.slice(0, 150);
+    return `Noovet ${p.name} – ${spec ? `${spec} ` : ''}${p.bundleItems.length}-Product Supplement Bundle`.slice(0, 150);
   }
   const spec = productSpec(p);
-  return [`Pawsvit ${p.name}`, spec, netQuantity(p)].filter(Boolean).join(' – ').slice(0, 150);
+  return [`Noovet ${p.name}`, spec, netQuantity(p)].filter(Boolean).join(' – ').slice(0, 150);
 }
 
 // Hidden products are already excluded by the caller; out-of-stock ones stay listed as such.
@@ -93,7 +93,7 @@ export function googleFeed(items: FeedItem[], siteUrl: string) {
       <g:image_link>${xml(i.image)}</g:image_link>
 ${i.extraImages.map((u) => `      <g:additional_image_link>${xml(u)}</g:additional_image_link>\n`).join('')}      <g:availability>${i.inStock ? 'in_stock' : 'out_of_stock'}</g:availability>
       <g:price>${i.price}</g:price>
-      <g:brand>Pawsvit</g:brand>
+      <g:brand>Noovet</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>${xml(i.category)}</g:google_product_category>
@@ -115,9 +115,9 @@ ${i.isBundle ? '      <g:is_bundle>yes</g:is_bundle>\n' : ''}${i.highlights.map(
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>Pawsvit</title>
+    <title>Noovet</title>
     <link>${xml(siteUrl)}</link>
-    <description>Pawsvit product feed</description>
+    <description>Noovet product feed</description>
 ${entries}
   </channel>
 </rss>
@@ -130,7 +130,7 @@ const csvCell = (v: string) => `"${v.replace(/"/g, '""')}"`;
 export function catalogCsv(items: FeedItem[], idColumn: 'id' | 'sku_id') {
   const head = [idColumn, 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'additional_image_link', 'brand', 'google_product_category', 'product_type', 'custom_label_0', 'custom_label_1'];
   const rows = items.map((i) =>
-    [i.id, i.title, i.description, i.inStock ? 'in stock' : 'out of stock', 'new', i.price, i.link, i.image, i.extraImages.join(','), 'Pawsvit', i.category, i.productType, i.goal || 'other', i.species]
+    [i.id, i.title, i.description, i.inStock ? 'in stock' : 'out of stock', 'new', i.price, i.link, i.image, i.extraImages.join(','), 'Noovet', i.category, i.productType, i.goal || 'other', i.species]
       .map(csvCell)
       .join(',')
   );
@@ -138,11 +138,11 @@ export function catalogCsv(items: FeedItem[], idColumn: 'id' | 'sku_id') {
 }
 
 // Google Merchant Center as CSV (same data as google.xml), for a Google Sheet that pulls it live with
-// =IMPORTDATA("https://pawsvit.com/feeds/google.csv"). Shipping as country:region:service:price; handling/transit columns.
+// =IMPORTDATA("https://noovet.com/feeds/google.csv"). Shipping as country:region:service:price; handling/transit columns.
 export function googleCsv(items: FeedItem[]) {
   const head = ['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'additional_image_link', 'brand', 'identifier_exists', 'google_product_category', 'product_type', 'product_highlight', 'shipping', 'min_handling_time', 'max_handling_time', 'min_transit_time', 'max_transit_time', 'custom_label_0', 'custom_label_1'];
   const rows = items.map((i) =>
-    [i.id, i.title, i.description, i.inStock ? 'in_stock' : 'out_of_stock', 'new', i.price, i.link, i.image, i.extraImages.join(','), 'Pawsvit', 'no', i.category, i.productType, i.highlights.join(','), 'US::Standard:0.00 USD', '2', '5', '2', '4', i.goal || 'other', i.species]
+    [i.id, i.title, i.description, i.inStock ? 'in_stock' : 'out_of_stock', 'new', i.price, i.link, i.image, i.extraImages.join(','), 'Noovet', 'no', i.category, i.productType, i.highlights.join(','), 'US::Standard:0.00 USD', '2', '5', '2', '4', i.goal || 'other', i.species]
       .map(csvCell)
       .join(',')
   );
@@ -151,7 +151,7 @@ export function googleCsv(items: FeedItem[]) {
 
 // OpenAI (ChatGPT shopping) product feed, JSON Lines, one product per line
 // (spec: developers.openai.com/commerce/specs/file-upload/products). Delivered as a hosted HTTPS URL
-// (/feeds/openai.jsonl) set up in OpenAI's merchant portal. Discovery only: buyers check out on pawsvit.com.
+// (/feeds/openai.jsonl) set up in OpenAI's merchant portal. Discovery only: buyers check out on noovet.com.
 export function openaiFeed(items: FeedItem[], site: string) {
   return items
     .map((i) =>
@@ -160,8 +160,8 @@ export function openaiFeed(items: FeedItem[], site: string) {
         title: i.title,
         description: i.description,
         url: i.link,
-        brand: 'Pawsvit',
-        seller_name: 'Pawsvit',
+        brand: 'Noovet',
+        seller_name: 'Noovet',
         seller_url: site,
         image_url: i.image,
         ...(i.extraImages.length ? { additional_image_urls: i.extraImages } : {}),

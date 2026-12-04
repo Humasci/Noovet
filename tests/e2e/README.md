@@ -6,7 +6,7 @@ PostgREST in front of it (the Supabase API shape), a fake Stripe server and fake
 
 **Status (4 Dec 2026): the suites are not carried over.** `phase1`, `phase2`, `aff`, `batch3` and `kits` were written for
 the human Noovit catalog (human product slugs, prices, guides, feeds, test kits and the Choose Health API), so they were
-deleted from Pawsvit along with their CSV and image fixtures. What stays is the infrastructure: `db-server.mjs`,
+deleted from Noovet along with their CSV and image fixtures. What stays is the infrastructure: `db-server.mjs`,
 `start.sh` / `startdb.sh` / `stop.sh`, `fake-stripe.mjs` (still holds the old fake price ids and line items, rename them when
 you write new suites) and `fake-gemini.mjs`. Write new suites against the pet catalog in `data/products.ts` (products are
 `hidden` until a supplier is confirmed, so set a status through Admin or SQL first), then list them in a table here.

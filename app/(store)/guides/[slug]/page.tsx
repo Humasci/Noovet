@@ -32,7 +32,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const g = findGuide((await params).slug);
-  if (!g) return { title: 'Page not found | Pawsvit', robots: { index: false } };
+  if (!g) return { title: 'Page not found | Noovet', robots: { index: false } };
   return {
     title: g.metaTitle,
     description: g.metaDescription,
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: g.metaTitle,
       description: g.metaDescription,
       url: `/guides/${g.slug}`,
-      siteName: 'Pawsvit',
+      siteName: 'Noovet',
       locale: 'en_US',
       images: [{ url: `/guide-image/${g.slug}`, width: 1200, height: 630, alt: g.metaTitle }],
     },
@@ -162,7 +162,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       datePublished: g.published,
       dateModified: g.updated,
       inLanguage: 'en-US',
-      publisher: { '@type': 'Organization', name: 'Pawsvit', url: SITE_URL },
+      publisher: { '@type': 'Organization', name: 'Noovet', url: SITE_URL },
       ...(review && !g.reviewer
         ? { lastReviewed: review.date, reviewedBy: { '@type': 'Person', name: review.expert.name, description: review.expert.credentials, url: `${SITE_URL}/experts/${review.expert.slug}` } }
         : {}),
@@ -287,7 +287,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <aside className="sticky top-[4.25rem] z-20 lg:static"><GuideToc items={toc} /></aside>
           <article className="min-w-0 space-y-6">
             <Card id="what-is" title={h.what}>
-              <div className="prose-pawsvit mt-3">{g.whatItIs.map((p) => <p key={p}><Cited text={p} /></p>)}</div>
+              <div className="prose-noovet mt-3">{g.whatItIs.map((p) => <p key={p}><Cited text={p} /></p>)}</div>
             </Card>
             <Card id="benefits" title={h.benefits}>
               {answer(A.benefits)}
@@ -414,14 +414,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </section>
 
 
-      <div className="prose-pawsvit mt-10">
+      <div className="prose-noovet mt-10">
         <h2 id="what-is">{h.what}</h2>
         {g.whatItIs.map((p) => <p key={p}><Cited text={p} /></p>)}
 
         <h2 id="benefits">{h.benefits}</h2>
       </div>
       {answer(A.benefits)}
-      <div className="prose-pawsvit mt-4">
+      <div className="prose-noovet mt-4">
         <p className="text-sm text-[var(--color-muted)]">
           Evidence ratings: <b>Moderate</b> = several good trials in the same species; <b>Limited</b> = few or small trials, or mixed results; <b>Early</b> = lab or
           biomarker studies only; <b>Insufficient</b> = trials found no clear effect.
@@ -439,7 +439,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         ))}
       </ul>
 
-      <div className="prose-pawsvit mt-10">
+      <div className="prose-noovet mt-10">
         <h2 id="dosage">{h.dosage}</h2>
       </div>
       {answer(A.dosage)}
@@ -448,7 +448,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       {(g.timing || A.timing) && (
         <>
-          <div className="prose-pawsvit mt-10">
+          <div className="prose-noovet mt-10">
             <h2 id="timing">{h.timing}</h2>
           </div>
           {answer(A.timing)}
@@ -456,13 +456,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </>
       )}
 
-      <div className="prose-pawsvit mt-10">
+      <div className="prose-noovet mt-10">
         <h2 id="side-effects">{h.sideEffects}</h2>
       </div>
       {answer(A.sideEffects)}
       {list(g.sideEffects)}
 
-      <div className="prose-pawsvit mt-10">
+      <div className="prose-noovet mt-10">
         <h2 id="interactions">{h.interactions}</h2>
       </div>
       {list(g.interactions)}
@@ -474,7 +474,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       {g.compare && (
         <>
-          <div className="prose-pawsvit mt-10">
+          <div className="prose-noovet mt-10">
             <h2 id="compare">{h.compare}</h2>
           </div>
           {answer(A.compare)}
@@ -483,7 +483,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </>
       )}
 
-      <div className="prose-pawsvit mt-10">
+      <div className="prose-noovet mt-10">
         <h2 id="choose">{h.choose}</h2>
       </div>
       {list(g.howToChoose)}

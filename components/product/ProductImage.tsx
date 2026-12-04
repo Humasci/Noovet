@@ -8,7 +8,7 @@ export { productImageSrc };
 
 const LABELS: Record<ImageVariant, string> = { front: 'jar', facts: 'what is inside' };
 
-// Uploaded photos win for the main image; otherwise a Pawsvit jar drawn from the product data (lib/product-art.ts),
+// Uploaded photos win for the main image; otherwise a Noovet jar drawn from the product data (lib/product-art.ts),
 // served as a resized, cached image. `inline` draws the SVG in place instead (the admin editor's live preview).
 export function ProductImage({
   product,

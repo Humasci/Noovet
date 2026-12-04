@@ -16,8 +16,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = await find((await params).slug);
-  if (!post) return { title: 'Page not found | Pawsvit', robots: { index: false } };
-  const title = post.seoTitle || `${post.title} | Pawsvit`;
+  if (!post) return { title: 'Page not found | Noovet', robots: { index: false } };
+  const title = post.seoTitle || `${post.title} | Noovet`;
   const description = post.seoDescription || post.excerpt;
   return {
     title,
@@ -54,7 +54,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           datePublished: post.publishedAt,
           dateModified: post.updatedAt,
           author: { '@type': 'Organization', name: post.author },
-          publisher: { '@type': 'Organization', name: 'Pawsvit', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` } },
+          publisher: { '@type': 'Organization', name: 'Noovet', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` } },
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
           image: [shareImage(post)],
           ...(() => { const r = reviewFor(`blog:${post.slug}`); return r ? { reviewedBy: { '@type': 'Person', name: r.expert.name, url: `${SITE_URL}/experts/${r.expert.slug}` }, lastReviewed: r.date } : {}; })(),

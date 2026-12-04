@@ -10,8 +10,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
-  title: 'About Pawsvit: Evidence-Led Supplements, Clear Doses',
-  description: 'Why we started Pawsvit: simple, well-dosed supplements with clear labels, free US shipping and subscriptions you can cancel anytime.',
+  title: 'About Noovet: Evidence-Led Supplements, Clear Doses',
+  description: 'Why we started Noovet: simple, well-dosed supplements with clear labels, free US shipping and subscriptions you can cancel anytime.',
   alternates: { canonical: '/about' },
 };
 
@@ -29,13 +29,13 @@ export default async function AboutPage() {
   const reviewProps = { reviews: placeholder ? PLACEHOLDER_REVIEWS : real, placeholder };
   return (
     <>
-      <JsonLd data={pageLd({ path: '/about', name: 'About Pawsvit', type: 'AboutPage', crumbs: [['About', '/about']] })} />
+      <JsonLd data={pageLd({ path: '/about', name: 'About Noovet', type: 'AboutPage', crumbs: [['About', '/about']] })} />
       <section className="relative overflow-hidden bg-[var(--color-navy)]">
         <div className="container relative px-6 py-28 text-center text-white">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent-light)]">About Pawsvit</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent-light)]">About Noovet</p>
           <h1 className="mx-auto max-w-3xl text-balance text-4xl text-white md:text-6xl">Supplements you can actually understand.</h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/80">
-            We started Pawsvit because the supplement aisle was full of proprietary blends, underdosed formulas and confusing labels.
+            We started Noovet because the supplement aisle was full of proprietary blends, underdosed formulas and confusing labels.
           </p>
         </div>
       </section>
@@ -50,7 +50,7 @@ export default async function AboutPage() {
               <p>The result is a focused range of supplements with clear labels, honest claims and a 90-day guarantee behind them.</p>
             </div>
           </div>
-          <img src="/images/lineup-5.png?v=5" alt="The Pawsvit core range" className="aspect-[4/3] w-full rounded-3xl bg-[var(--studio)] object-cover" />
+          <img src="/images/lineup-5.png?v=5" alt="The Noovet core range" className="aspect-[4/3] w-full rounded-3xl bg-[var(--studio)] object-cover" />
         </div>
       </section>
 

@@ -1,6 +1,6 @@
-# Pawsvit Shop
+# Noovet Shop
 
-Next.js 16 storefront for Pawsvit (working name), a US pet wellness store for dogs and cats, with Stripe for payments/subscriptions, Supabase (Postgres) for orders, fulfilment and reviews, and Resend for email. Pre-launch draft: all products are hidden placeholders (see `CLAUDE.md` and `docs/TODO.md`).
+Next.js 16 storefront for Noovet, a US pet wellness store for dogs and cats, with Stripe for payments/subscriptions, Supabase (Postgres) for orders, fulfilment and reviews, and Resend for email. Pre-launch draft: all products are hidden placeholders (see `CLAUDE.md` and `docs/TODO.md`).
 
 Progress and open decisions: [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
@@ -30,7 +30,7 @@ Everything degrades gracefully without keys: the store works, checkout shows "no
    `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `charge.refunded`.
    Put its signing secret in `STRIPE_WEBHOOK_SECRET`.
    Checkout sessions, invoices and subscriptions are re-fetched through the SDK, so their shape doesn't depend on the endpoint's API version.
-4. **Customer portal:** Settings → Billing → Customer portal — enable cancellation, payment-method and shipping-address updates, invoice history, and subscription updates (add the Pawsvit products so customers can switch frequency or pack size). The portal has no pause/skip; pause from `/admin/subscriptions`.
+4. **Customer portal:** Settings → Billing → Customer portal — enable cancellation, payment-method and shipping-address updates, invoice history, and subscription updates (add the Noovet products so customers can switch frequency or pack size). The portal has no pause/skip; pause from `/admin/subscriptions`.
 5. **Tax (before live):** set up Stripe Tax registrations, then `STRIPE_TAX_ENABLED=true`.
 
 ### 3. Email

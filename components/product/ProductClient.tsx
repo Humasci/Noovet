@@ -75,7 +75,7 @@ function DeliveryEstimate() {
 
 const PERKS = ['Change, skip or cancel anytime online', 'Free US shipping on every delivery', '90-day first-jar guarantee'];
 
-// Plan selector, add to cart and sticky bars (The Absorption Company layout, Pawsvit colours).
+// Plan selector, add to cart and sticky bars (The Absorption Company layout, Noovet colours).
 // One-time is the default so the first price matches the Google Shopping feed and nothing is pre-selected
 // into a recurring charge; the best-value pack is highlighted, not pre-selected.
 export function PurchaseBox({ product, sections = [] }: { product: Product; sections?: { id: string; label: string }[] }) {

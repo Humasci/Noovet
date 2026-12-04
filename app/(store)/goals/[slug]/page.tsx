@@ -16,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const goal = findGoal((await params).slug);
-  if (!goal) return { title: 'Page not found | Pawsvit', robots: { index: false } };
+  if (!goal) return { title: 'Page not found | Noovet', robots: { index: false } };
   return { title: goal.seoTitle, description: goal.seoDescription, alternates: { canonical: `/goals/${goal.slug}` } };
 }
 

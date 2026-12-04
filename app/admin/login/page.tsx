@@ -5,7 +5,7 @@ import { authenticate, loginLocked, recordLoginFailure, staffCount, startSession
 import { adminConfigured } from '@/lib/admin/session';
 import { Logo } from '@/components/layout/Logo';
 
-export const metadata: Metadata = { title: 'Admin login — Pawsvit', robots: { index: false } };
+export const metadata: Metadata = { title: 'Admin login — Noovet', robots: { index: false } };
 
 async function login(formData: FormData) {
   'use server';

@@ -15,7 +15,7 @@ export const ordersOpen = () => process.env.ORDERS_OPEN === 'true' && stripeLive
 export { SHOP_PREVIEW_HINT } from '@/lib/shop-preview';
 export const ORDERS_SOON = 'Orders open in a few days. Sign up for our emails and we’ll tell you the moment they do.';
 
-export const PREVIEW_COOKIE = 'pawsvit_preview';
+export const PREVIEW_COOKIE = 'noovet_preview';
 export const PREVIEW_TTL = 30 * 86_400;
 
 export const previewToken = () => signToken({ preview: 'store' }, PREVIEW_TTL);

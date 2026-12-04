@@ -51,7 +51,7 @@ export default async function HomePage() {
               ))}
             </ul>
           </div>
-          <Link href="/shop" aria-label="Shop Pawsvit" className="block pb-10 md:py-14">
+          <Link href="/shop" aria-label="Shop Noovet" className="block pb-10 md:py-14">
             <img src={content.hero_image || IMAGES.hero} alt="A woman relaxing on a sofa with her dog" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-[0_20px_40px_-24px_rgba(27,58,52,0.35)]" />
           </Link>
         </div>

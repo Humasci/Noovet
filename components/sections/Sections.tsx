@@ -36,7 +36,7 @@ export function TrustSection() {
     <section className="section bg-[var(--color-soft)]">
       <div className="container px-6">
         <SectionHeading
-          eyebrow="Why Pawsvit"
+          eyebrow="Why Noovet"
           title="Quality you can check, not just trust"
           sub="Every ingredient graded against published research, every amount on the label, and no proprietary blends."
         />
@@ -135,8 +135,8 @@ export function FAQSection({ faqs, title = 'Frequently asked questions', showBut
 
 export function CommunitySection({
   images = IMAGES.community,
-  handle = '@pawsvit',
-  title = 'Join the Pawsvit community',
+  handle = '@noovet',
+  title = 'Join the Noovet community',
 }: {
   images?: string[];
   handle?: string;
@@ -183,7 +183,7 @@ export function NewsletterSection({ offer = false }: { offer?: boolean }) {
                 if (!res.ok) return void toast.error(data.error || 'Something went wrong. Please try again.');
                 toast.success(data.message);
                 trackSignup('newsletter_section');
-                localStorage.setItem('pawsvit-subscribed', '1');
+                localStorage.setItem('noovet-subscribed', '1');
                 setEmail('');
               }}
             >

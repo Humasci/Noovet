@@ -24,7 +24,7 @@ export type TrackEvent =
   | { name: 'begin_checkout'; value: number; items: TrackItem[] }
   | { name: 'purchase'; transactionId: string; value: number; items: TrackItem[] };
 
-export const CONSENT_KEY = 'pawsvit-consent';
+export const CONSENT_KEY = 'noovet-consent';
 export const hasConsent = () => typeof window !== 'undefined' && localStorage.getItem(CONSENT_KEY) !== 'denied';
 
 const gaItems = (items: TrackItem[]) => items.map((i) => ({ item_id: i.id, item_name: i.name, price: i.price, quantity: i.quantity ?? 1 }));

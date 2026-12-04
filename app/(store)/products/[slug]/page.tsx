@@ -36,7 +36,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const product = await getStoreProduct(productSlugFromUrl((await params).slug));
-  if (!product) return { title: 'Page not found | Pawsvit', robots: { index: false } };
+  if (!product) return { title: 'Page not found | Noovet', robots: { index: false } };
   const { title, description } = productSeo(product);
   return {
     title,
@@ -139,7 +139,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     sku: product.slug,
     mpn: product.slug,
     category: 'Pet supplements',
-    brand: { '@type': 'Brand', name: 'Pawsvit' },
+    brand: { '@type': 'Brand', name: 'Noovet' },
     offers: {
       '@type': 'Offer',
       url: productUrl(product),
@@ -289,7 +289,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="order-1 lg:order-2">
           <div className="flex gap-2">
             <span className="rounded-sm bg-[var(--color-warm)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-navy)]">
-              Pawsvit · {product.species?.map((sp) => (sp === 'dog' ? 'Dogs' : 'Cats')).join(' & ')}
+              Noovet · {product.species?.map((sp) => (sp === 'dog' ? 'Dogs' : 'Cats')).join(' & ')}
             </span>
             {product.bestSeller && <span className="rounded-sm bg-[var(--color-soft)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-navy)]">Best seller</span>}
           </div>

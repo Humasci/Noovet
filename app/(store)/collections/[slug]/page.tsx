@@ -22,10 +22,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const data = await load((await params).slug);
-  if (!data) return { title: 'Page not found | Pawsvit', robots: { index: false } };
+  if (!data) return { title: 'Page not found | Noovet', robots: { index: false } };
   const { collection: c } = data;
   return {
-    title: c.seoTitle || (`${c.title} Supplements | Pawsvit`.length <= 60 && !/supplement/i.test(c.title) ? `${c.title} Supplements | Pawsvit` : `${c.title} | Pawsvit`),
+    title: c.seoTitle || (`${c.title} Supplements | Noovet`.length <= 60 && !/supplement/i.test(c.title) ? `${c.title} Supplements | Noovet` : `${c.title} | Noovet`),
     description: c.seoDescription || (c.description && c.description.length >= 70 ? c.description : `${c.title}: ${c.description ? c.description.replace(/\.?$/, '. ') : ''}Evidence-led supplements with every dose clearly labeled. Free US shipping, 90-day guarantee.`.slice(0, 160)),
     alternates: { canonical: `/collections/${c.slug}` },
     ...(c.image ? { openGraph: { images: [{ url: c.image }] } } : {}),

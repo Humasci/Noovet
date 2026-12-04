@@ -43,7 +43,7 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
   const pathname = usePathname();
   // Signed-in hint cookie set with the account session (lib/account/session.ts ACCOUNT_HINT); holds no data.
   const hydrated = useHydrated();
-  const signedIn = hydrated && /(?:^|; )pawsvit_acct=1/.test(document.cookie);
+  const signedIn = hydrated && /(?:^|; )noovet_acct=1/.test(document.cookie);
   const [menuPath, setMenuPath] = useState(pathname);
   // Close the mobile menu on navigation and on Escape.
   if (menuPath !== pathname) {
@@ -142,8 +142,8 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
             {advisor && (
               <button
                 type="button"
-                onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event('pawsvit:advisor')); }}
-                aria-label="Ask AI, the Pawsvit advisor"
+                onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event('noovet:advisor')); }}
+                aria-label="Ask AI, the Noovet advisor"
                 className="flex items-center gap-1.5 rounded-full bg-[var(--color-navy)] px-3 py-1.5 text-[13px] font-semibold text-white md:hidden max-[370px]:px-2"
               >
                 <CrossIcon className="h-3 w-3" /> <span className="max-[370px]:sr-only">Ask AI</span>
@@ -155,10 +155,10 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
             {advisor && (
               <button
                 type="button"
-                onClick={() => window.dispatchEvent(new Event('pawsvit:advisor'))}
+                onClick={() => window.dispatchEvent(new Event('noovet:advisor'))}
                 className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-navy)] to-[#3f6a60] px-4 py-2 text-[14px] font-semibold text-white shadow-sm transition hover:brightness-110 md:flex"
               >
-                <CrossIcon className="h-3.5 w-3.5" /> Ask Pawsvit AI
+                <CrossIcon className="h-3.5 w-3.5" /> Ask Noovet AI
               </button>
             )}
             <Link href="/account" className="hidden rounded-full border border-[var(--color-line)] px-4 py-1.5 text-[14px] font-medium hover:border-[var(--color-navy)] sm:block">
@@ -180,10 +180,10 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
             {advisor && (
               <button
                 type="button"
-                onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event('pawsvit:advisor')); }}
+                onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event('noovet:advisor')); }}
                 className="flex items-center gap-2 self-start rounded-full bg-[var(--color-navy)] px-4 py-2 font-sans text-[15px] font-semibold text-white"
               >
-                <CrossIcon className="h-3.5 w-3.5" /> Ask Pawsvit AI
+                <CrossIcon className="h-3.5 w-3.5" /> Ask Noovet AI
               </button>
             )}
             {NAV.filter((n) => bestSellers || n.name !== 'Best Sellers').map((n) => (

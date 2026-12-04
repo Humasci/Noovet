@@ -3,7 +3,7 @@ import { db } from '@/lib/db/server';
 import { dbConfigured } from '@/lib/config';
 import { CODE_PATTERN, REF_COOKIE, REF_DAYS, normalizeCode } from '@/lib/affiliates';
 
-// Partner share link: pawsvit.com/r/CODE[?to=/products/slug]. Remembers the partner (last click wins)
+// Partner share link: noovet.com/r/CODE[?to=/products/slug]. Remembers the partner (last click wins)
 // so checkout pre-applies their code and credits them, then sends the visitor on.
 export async function GET(req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
   const code = normalizeCode((await params).code);

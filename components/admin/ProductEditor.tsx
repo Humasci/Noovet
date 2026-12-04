@@ -117,7 +117,7 @@ export function ProductEditor({
                 placeholder="e.g. Dog Hip & Joint Chews"
               />
             </Field>
-            <Field title="URL handle" hint={isNew ? `pawsvit.com/products/${slug || '…'}` : "Can't be changed after creation (orders and Stripe refer to it)."}>
+            <Field title="URL handle" hint={isNew ? `noovet.com/products/${slug || '…'}` : "Can't be changed after creation (orders and Stripe refer to it)."}>
               <input
                 value={slug}
                 disabled={!isNew}
@@ -303,8 +303,8 @@ export function ProductEditor({
         <Card>
           <h2 className="mb-4 text-lg">Search engine listing</h2>
           <div className="grid gap-4">
-            <Field title="Page title" hint="Defaults to “Name — Pawsvit”.">
-              <input value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} className={full} placeholder={`${d.name || 'Product'} — Pawsvit`} />
+            <Field title="Page title" hint="Defaults to “Name — Noovet”.">
+              <input value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} className={full} placeholder={`${d.name || 'Product'} — Noovet`} />
               <Counter value={seoTitle} max={60} />
             </Field>
             <Field title="Meta description" hint="Defaults to the description.">
@@ -313,8 +313,8 @@ export function ProductEditor({
             </Field>
           </div>
           <div className="mt-4 rounded-xl border border-[var(--color-line)] p-4 text-sm">
-            <p className="truncate text-[#1a0dab]">{seoTitle || `${d.name || 'Product'} — Pawsvit`}</p>
-            <p className="text-xs text-[#006621]">pawsvit.com{productPath(slug)}</p>
+            <p className="truncate text-[#1a0dab]">{seoTitle || `${d.name || 'Product'} — Noovet`}</p>
+            <p className="text-xs text-[#006621]">noovet.com{productPath(slug)}</p>
             <p className="line-clamp-2 text-xs text-[var(--color-muted)]">{seoDescription || d.description}</p>
           </div>
         </Card>

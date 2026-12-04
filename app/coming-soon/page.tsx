@@ -6,7 +6,7 @@ import { getSettings } from '@/lib/settings';
 import { LEGAL_NAME } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Pawsvit — coming soon',
+  title: 'Noovet — coming soon',
   description: 'Evidence-graded supplements. Join the list to hear when we launch.',
   robots: { index: false, follow: false },
 };

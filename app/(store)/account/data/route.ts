@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
   ]);
   const body = {
     exported_at: new Date().toISOString(),
-    note: 'Card and payment details are held by Stripe, our payment processor, not by Pawsvit.',
+    note: 'Card and payment details are held by Stripe, our payment processor, not by Noovet.',
     customer: customer ? { email: customer.email, name: customer.name, created_at: customer.created_at } : { email },
     orders: orders.data ?? [],
     subscriptions: subscriptions.data ?? [],
@@ -27,6 +27,6 @@ export async function GET(req: NextRequest) {
     notify_me: notify.data ?? [],
   };
   return new NextResponse(JSON.stringify(body, null, 2), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="pawsvit-my-data.json"', 'Cache-Control': 'no-store' },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="noovet-my-data.json"', 'Cache-Control': 'no-store' },
   });
 }

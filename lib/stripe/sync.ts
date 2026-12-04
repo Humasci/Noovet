@@ -2,7 +2,7 @@ import Stripe from 'stripe';
 import { Product } from '@/types';
 import { planPrices, stripeProductId, PlannedPrice } from './catalog';
 
-const MANAGED = { managed_by: 'pawsvit-sync' };
+const MANAGED = { managed_by: 'noovet-sync' };
 
 export interface SyncStats {
   productsCreated: number;

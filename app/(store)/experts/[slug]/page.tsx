@@ -16,8 +16,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const e = expertBySlug((await params).slug);
-  if (!e) return { title: 'Page not found | Pawsvit', robots: { index: false } };
-  return { title: `${e.name}, ${e.credentials} | Pawsvit`, description: e.bio?.slice(0, 155), alternates: { canonical: `/experts/${e.slug}` } };
+  if (!e) return { title: 'Page not found | Noovet', robots: { index: false } };
+  return { title: `${e.name}, ${e.credentials} | Noovet`, description: e.bio?.slice(0, 155), alternates: { canonical: `/experts/${e.slug}` } };
 }
 
 export default async function ExpertPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -65,7 +65,7 @@ export default async function ExpertPage({ params }: { params: Promise<{ slug: s
         </p>
       )}
       <section className="mt-10 rounded-3xl bg-[var(--color-soft)] p-6 text-sm">
-        <h2 className="text-lg">What {e.name.split(' ')[0]} does for Pawsvit</h2>
+        <h2 className="text-lg">What {e.name.split(' ')[0]} does for Noovet</h2>
         <p className="mt-2 text-[var(--color-muted)]">
           Reviews our ingredient guides and Journal articles for scientific accuracy, safety and clear wording before they go live.
           Reviewing content is not an endorsement of any product, and doesn&apos;t replace advice from your own healthcare provider.
